@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Add a note. -->
+<form hx-post="/feedback/notes/add">
+  <textarea name="text"></textarea>
+  <button>Add</button>
+</form>
+<form hx-post="/feedback/notes/save">
+  <textarea name="text"></textarea>
+  <button>Add</button>
+</form>
+
+<!-- The latest notes. -->
+<ul id="latest"></ul>
+<button hx-get="/feedback/notes/latest" hx-target="#latest">Show the latest</button>
+<button hx-get="/feedback/notes/latest/rows" hx-target="#latest">Show the latest</button>
+
+<span id="count"></span>
+<script>
+  // The note count.
+  fetch("/feedback/notes/count").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.count; });
+  fetch("/feedback/notes/count/json").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.count; });
+
+  fetch("/feedback/notes/count/json").then((reply) => reply.json()).then((found) => { document.getElementById("count").textContent = found.cuont; });
+</script>
+{% endblock %}

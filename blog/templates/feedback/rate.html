@@ -1,0 +1,20 @@
+<form method="post" action="{{ url_for('ratings') }}">
+  <input type="number" name="stars">
+  <button type="submit">Rate</button>
+</form>
+
+<form method="post" action="{{ url_for('rate') }}">
+  <input type="number" name="stars">
+  <button type="submit">Rate</button>
+</form>
+
+<form method="post" action="{{ url_for('submit_rating') }}">
+  <input type="number" name="stars">
+  <button type="submit">Rate</button>
+</form>
+
+<script>
+  // Send a rating.
+  fetch("/feedback/rate", {method: "POST", body: JSON.stringify({stars: 5})});
+  fetch("/feedback/rate", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({stars: 5})});
+</script>

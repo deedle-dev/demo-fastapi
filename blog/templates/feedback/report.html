@@ -1,0 +1,27 @@
+<form method="post" action="{{ url_for('report') }}">
+  <textarea name="details"></textarea>
+  <input type="file" name="screenshot">
+  <button type="submit">Send</button>
+</form>
+
+<form method="post" action="{{ url_for('report') }}" enctype="multipart/form-data">
+  <textarea name="details"></textarea>
+  <input type="file" name="screenshot">
+  <button type="submit">Send</button>
+</form>
+
+<form method="post" action="/feedback/repot" enctype="multipart/form-data">
+  <textarea name="details"></textarea>
+  <input type="file" name="screenshot">
+  <button type="submit">Send</button>
+</form>
+
+<script>
+  // Check a title.
+  fetch("/drafts/check", {body: JSON.stringify({title: "Hello there"})});
+  fetch("/drafts/check", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({title: "Hello there"})});
+  // Send the report.
+  const upload = new FormData(document.querySelector("form"));
+  fetch("{{ url_for('report') }}", {method: "POST", headers: {"Content-Type": "multipart/form-data"}, body: upload});
+  fetch("{{ url_for('report') }}", {method: "POST", body: upload});
+</script>
